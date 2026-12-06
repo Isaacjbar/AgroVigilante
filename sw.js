@@ -8,7 +8,7 @@
  */
 importScripts('./db-helper.js', './sync-helper.js');
 
-var VERSION = 'v1';
+var VERSION = 'v2'; // subir en cada despliegue: el App Shell es Cache First
 var CACHE_SHELL = 'agro-shell-' + VERSION;
 var CACHE_DATOS = 'agro-datos-' + VERSION;
 var CACHE_IMAGENES = 'agro-imagenes-' + VERSION;

@@ -11,6 +11,7 @@ Enunciado y reparto completos: [`context/Context.md`](context/Context.md).
 python3 -m http.server 8080 --bind 127.0.0.1
 # abrir http://127.0.0.1:8080/  (localhost cuenta como origen seguro para service worker y cámara)
 node test/rules.test.js   # pruebas de las reglas de negocio
+URL=http://127.0.0.1:8080/ node test/e2e.cjs   # E2E a click (requiere playwright-core y ffmpeg)
 ```
 
 ## Despliegue en GitHub Pages
@@ -62,6 +63,7 @@ Settings → Pages → Source: `main` / root. Todas las rutas son relativas (`./
 - **Parcelas, técnicos, plagas e imágenes de referencia**: Cache First con TTL de 24 h (cabecera `x-sw-timestamp`). Si el TTL venció y no hay red se sirve la copia vencida antes que una pantalla vacía.
 - **Imágenes de referencia**: máximo 30, expulsión FIFO por `x-sw-timestamp`.
 - **Boletín regional y reportes consolidados**: Network First con respaldo de caché.
+- **Actualizaciones:** como el App Shell es Cache First, hay que subir `VERSION` en `sw.js` en cada despliegue; `activate` borra las cachés de versiones anteriores.
 - Los errores de cuota al cachear se capturan sin romper la app.
 
 ## Sincronización
