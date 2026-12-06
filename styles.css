@@ -1,0 +1,55 @@
+/* AgroVigilante - styles.css (Christian: interfaz).
+ * Alto contraste, texto >= 16 px (evita el zoom de iOS), botones grandes para usar al sol.
+ * Los estados no dependen solo del color: siempre llevan icono y texto. */
+:root {
+  --verde: #1b5e20; --verde-claro: #e8f5e9; --fondo: #f6faf2; --texto: #1a1a1a;
+  --borde: #7a8a7a; --rojo: #b71c1c; --rojo-claro: #ffebee; --ambar: #8a4b00; --ambar-claro: #fff3e0;
+  --azul: #0d47a1; --azul-claro: #e3f2fd;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 17px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--fondo); color: var(--texto); }
+.app { max-width: 720px; margin: 0 auto; padding-bottom: 88px; }
+.cabecera { background: var(--verde); color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 12px; justify-content: space-between; position: sticky; top: 0; z-index: 5; }
+.cabecera h1 { margin: 0; font-size: 1.25rem; }
+.estado-red { font-weight: 700; padding: 6px 10px; border-radius: 999px; background: #fff; color: var(--verde); font-size: .9rem; white-space: nowrap; }
+.estado-red.offline { color: var(--rojo); }
+main { padding: 16px; }
+h2 { font-size: 1.3rem; margin: 4px 0 12px; }
+h3 { font-size: 1.05rem; margin: 0 0 6px; }
+.tarjeta { background: #fff; border: 2px solid var(--borde); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.tarjeta.pre-permiso { border-color: var(--azul); background: var(--azul-claro); }
+.tarjeta.alerta-roja { border-color: var(--rojo); background: var(--rojo-claro); color: var(--rojo); font-weight: 700; }
+.tarjeta.aviso { border-color: var(--ambar); background: var(--ambar-claro); color: var(--ambar); }
+.tarjeta.ok { border-color: var(--verde); background: var(--verde-claro); }
+.nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 2px solid var(--verde); display: flex; z-index: 6; }
+.nav button { flex: 1; min-height: 64px; border: 0; background: transparent; font-size: .8rem; font-weight: 600; color: var(--texto); padding: 6px 2px; }
+.nav button[aria-current="page"] { background: var(--verde); color: #fff; }
+.nav .icono { display: block; font-size: 1.35rem; }
+label { display: block; font-weight: 700; margin: 12px 0 4px; }
+select, input[type="number"], input[type="text"] { width: 100%; min-height: 48px; font-size: 1rem; padding: 8px 10px; border: 2px solid var(--borde); border-radius: 8px; background: #fff; color: var(--texto); }
+.fila-check { display: flex; gap: 10px; align-items: flex-start; font-weight: 600; margin: 10px 0; }
+.fila-check input { width: 26px; height: 26px; flex: none; margin-top: 2px; }
+button.btn { min-height: 52px; padding: 10px 16px; font-size: 1rem; font-weight: 700; border: 2px solid var(--verde); background: var(--verde); color: #fff; border-radius: 10px; margin: 6px 6px 6px 0; }
+button.btn.sec { background: #fff; color: var(--verde); }
+button.btn.peligro { background: #fff; color: var(--rojo); border-color: var(--rojo); }
+button.btn:disabled { opacity: .45; }
+.insignia { display: inline-block; font-weight: 800; padding: 3px 10px; border-radius: 999px; border: 2px solid; font-size: .85rem; }
+.insignia.leve { color: var(--verde); border-color: var(--verde); background: var(--verde-claro); }
+.insignia.moderado { color: var(--ambar); border-color: var(--ambar); background: var(--ambar-claro); }
+.insignia.critico { color: #fff; border-color: var(--rojo); background: var(--rojo); }
+.insignia.pendiente { color: var(--ambar); border-color: var(--ambar); background: var(--ambar-claro); }
+.insignia.sincronizado { color: var(--verde); border-color: var(--verde); background: var(--verde-claro); }
+.error-campo { color: var(--rojo); font-weight: 600; margin: 4px 0; }
+.error-campo::before { content: "⚠ "; }
+.fotos { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.fotos figure { margin: 0; width: 46%; } .fotos img { width: 100%; border-radius: 8px; border: 2px solid var(--borde); }
+.fotos figcaption { font-size: .85rem; }
+video.camara { width: 100%; max-height: 50vh; background: #000; border-radius: 10px; }
+.guia { display: flex; gap: 12px; align-items: center; } .guia img { width: 96px; height: 68px; border-radius: 8px; flex: none; border: 1px solid var(--borde); }
+.kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .kpi { background: #fff; border: 2px solid var(--borde); border-radius: 12px; padding: 10px; text-align: center; }
+.kpi b { display: block; font-size: 1.8rem; }
+.toast { position: fixed; left: 12px; right: 12px; bottom: 80px; background: var(--verde); color: #fff; padding: 14px; border-radius: 10px; font-weight: 700; z-index: 20; }
+.toast.error { background: var(--rojo); }
+.pequeno { font-size: .9rem; color: #444; }
+ol.pasos { padding-left: 22px; }
