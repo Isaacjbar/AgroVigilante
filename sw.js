@@ -6,6 +6,8 @@
  *  - Boletines regionales y reportes consolidados: Network First con respaldo de caché.
  * Todas las rutas son relativas al scope para funcionar en GitHub Pages bajo /<repo>/.
  */
+importScripts('./db-helper.js', './sync-helper.js');
+
 var VERSION = 'v1';
 var CACHE_SHELL = 'agro-shell-' + VERSION;
 var CACHE_DATOS = 'agro-datos-' + VERSION;
@@ -191,4 +193,15 @@ self.addEventListener('fetch', function (evento) {
 self.addEventListener('message', function (evento) {
   var datos = evento.data || {};
   if (datos.tipo === 'SKIP_WAITING') { self.skipWaiting(); }
+  if (datos.tipo === 'SYNC_AHORA') { evento.waitUntil(AgroSync.sincronizarPendientes().catch(function () {})); }
+});
+
+/* ---------- Background Sync (lógica en sync-helper.js, Alexis) ---------- */
+
+self.addEventListener('sync', function (evento) {
+  if (evento.tag !== AgroSync.TAG) { return; }
+  evento.waitUntil(AgroSync.sincronizarPendientes().then(function (r) {
+    // Si algo falló, rechazar para que el navegador reintente más tarde.
+    if (r && r.fallidos && r.fallidos.length) { throw new Error('Quedan hallazgos pendientes'); }
+  }));
 });
