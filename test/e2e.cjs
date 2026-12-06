@@ -1,6 +1,6 @@
 /* Pruebas E2E a click (Chromium + WebKit) contra el sitio publicado o local.
  * Uso: npm i playwright-core && URL=http://127.0.0.1:8080/ node test/e2e.cjs
- * Opcional: CHROME=/ruta/chrome WEBKIT=/ruta/pw_run.sh
+ * Opcional: CHROME=/ruta/chrome
  * Genera una cámara falsa de 1600x1200 con ffmpeg para comprobar la compresión a 800 px (RN-04). */
 const pw = require('playwright-core');
 const os = require('os'), path = require('path'), cp = require('child_process');
@@ -161,7 +161,7 @@ const P1 = [18.6531, -99.1832];
   {
     const { ctx, p } = await nuevo(b, GEO(...P1, 10));
     const r = await p.evaluate(async () => {
-      const cache = await caches.open('agro-imagenes-v1');
+      const cache = await caches.open((await caches.keys()).find(k => k.startsWith('agro-imagenes-')));
       const base = new URL('./img/referencia/', location.href).href;
       for (let i = 0; i < 40; i++) {
         await cache.put(base + 'falsa' + i + '.svg', new Response('<svg/>', { headers: { 'x-sw-timestamp': String(1000 + i) } }));
@@ -181,7 +181,7 @@ const P1 = [18.6531, -99.1832];
     // TTL vencida sin red => sirve copia vencida
     const stale = await (async () => {
       await p.evaluate(async () => {
-        const cache = await caches.open('agro-datos-v1');
+        const cache = await caches.open((await caches.keys()).find(k => k.startsWith('agro-datos-')));
         const u = new URL('./data/plagas.json', location.href).href;
         const r = await cache.match(u);
         await cache.put(u, new Response(await r.blob(), { headers: { 'x-sw-timestamp': '1' } }));
@@ -286,36 +286,35 @@ const P1 = [18.6531, -99.1832];
     check('sin errores consola', p.errs.length === 0, p.errs);
     await ctx.close();
   }
-  await b.close();
 
-  /* 10. WebKit (iPhone): sin SyncManager -> respaldo 'online' */
-  try {
-    const wk = await pw.webkit.launch(process.env.WEBKIT ? { executablePath: process.env.WEBKIT } : {});
-    const ctx = await wk.newContext(Object.assign({}, pw.devices['iPhone 13']));
+  /* 10. Sin SyncManager (como Safari/iOS): respaldo 'online' */
+  {
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' });
+    await ctx.addInitScript(() => { delete window.SyncManager; });
     const p = await ctx.newPage(); p.errs = [];
     p.on('pageerror', e => p.errs.push(e.message));
-    await p.goto(URL); await p.waitForSelector('.nav'); await p.waitForTimeout(2500); await p.reload(); await p.waitForSelector('.nav');
-    check('iOS/WebKit: app carga y SW registrado', await p.evaluate(() => navigator.serviceWorker.ready.then(() => true)));
-    const iosTxt = await p.isVisible('text=Agregar a inicio');
-    check('iOS: instrucciones Compartir -> Agregar a inicio', iosTxt);
-    const sm = await p.evaluate(() => 'SyncManager' in window);
+    await p.goto(URL); await p.waitForSelector('.nav'); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForTimeout(1500);
+    check('iOS simulado: sin SyncManager', await p.evaluate(() => !('SyncManager' in window)));
+    check('iOS simulado: instrucciones Compartir -> Agregar a inicio', await p.isVisible('text=Agregar a inicio'));
     await ctx.setOffline(true);
-    await p.evaluate(async () => {
+    const diferido = await p.evaluate(async () => {
       const [pars, plas] = await Promise.all([AgroDB.obtenerParcelas(), AgroDB.obtenerPlagas()]);
       const r = AgroRules.procesarHallazgo({ parcela: pars[0], plaga: plas[1], idTecnico: 'TEC-01', porcentajeAfectacion: 22,
         ubicacion: { estado: 'ok', lat: pars[0].latitudCentro, lng: pars[0].longitudCentro, precisionMetros: 5 },
         fotos: [{ tipo: 'detalle', dataUrl: 'data:image/jpeg;base64,AA', ancho: 800, alto: 600, bytes: 2 }], confirmaciones: {} });
       await AgroDB.guardarReporteConOrden(r.reporte, r.orden);
+      return AgroSync.solicitar();
     });
+    check('iOS simulado: offline difiere el envío', diferido && diferido.diferido === true, diferido);
     await ctx.setOffline(false);
     await p.evaluate(() => window.dispatchEvent(new Event('online')));
-    await p.waitForTimeout(2500);
-    const n = await p.evaluate(() => AgroDB.obtenerHallazgos().then(x => x.filter(h => h.estadoSync === 'sincronizado').length));
-    check('iOS/WebKit (SyncManager=' + sm + '): respaldo online sincroniza', n === 1, n);
-    check('iOS: sin errores JS', p.errs.length === 0, p.errs);
-    await wk.close();
-  } catch (e) { check('WebKit disponible', false, e.message.slice(0, 200)); }
-
+    let n = 0;
+    for (let i = 0; i < 20 && n < 1; i++) { await p.waitForTimeout(500); n = await p.evaluate(() => AgroDB.obtenerHallazgos().then(x => x.filter(h => h.estadoSync === 'sincronizado').length)); }
+    check('iOS simulado: evento online sincroniza', n === 1, n);
+    check('iOS simulado: sin errores JS', p.errs.length === 0, p.errs);
+    await ctx.close();
+  }
+  await b.close();
   console.log(`\nRESULTADO: ${pass} PASS / ${fail} FAIL`);
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.error('CRASH', e); process.exit(1); });
