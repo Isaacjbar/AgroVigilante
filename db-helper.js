@@ -90,7 +90,7 @@
         var mapa = {};
         nombres.forEach(function (n) { mapa[n] = tx.objectStore(n); });
         tx.oncomplete = function () { resolve(resultado); };
-        tx.onerror = function () { reject(traducirError(tx.error, contexto)); };
+        tx.onerror = function (e) { reject(traducirError((e && e.target && e.target.error) || tx.error, contexto)); };
         tx.onabort = function () { reject(traducirError(tx.error || { name: 'AbortError', message: 'transacción cancelada' }, contexto)); };
         try {
           fn(mapa, function (valor) { resultado = valor; }, function (error) {
