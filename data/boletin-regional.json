@@ -1,0 +1,10 @@
+{
+  "fuente": "Boletín simulado (archivo estático, sin backend real)",
+  "actualizado": "2026-12-01T12:00:00Z",
+  "contingencias": [
+    { "zona": "Zacatepec Norte", "cultivo": "cana", "activas": 4, "criticas": 1 },
+    { "zona": "Zacatepec Sur", "cultivo": "cana", "activas": 2, "criticas": 0 },
+    { "zona": "Valle de Amacuzac", "cultivo": "sorgo", "activas": 3, "criticas": 0 },
+    { "zona": "Cuautla", "cultivo": "hortalizas", "activas": 1, "criticas": 0 }
+  ]
+}

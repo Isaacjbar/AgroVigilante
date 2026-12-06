@@ -1,0 +1,8 @@
+[
+  { "codigoPlaga": "PL-ROYA", "nombreComun": "Roya naranja de la caña", "nombreCientifico": "Puccinia kuehnii", "cultivoAfectado": "cana", "esCuarentenaria": true, "imagenReferenciaUrl": "./img/referencia/roya-naranja.svg", "insumoRecomendado": "Fungicida triazol (litros)", "dosisPorHectarea": 0.5 },
+  { "codigoPlaga": "PL-BARR", "nombreComun": "Barrenador del tallo", "nombreCientifico": "Diatraea saccharalis", "cultivoAfectado": "cana", "esCuarentenaria": false, "imagenReferenciaUrl": "./img/referencia/barrenador.svg", "insumoRecomendado": "Cotesia flavipes (avispas liberadas)", "dosisPorHectarea": 3000 },
+  { "codigoPlaga": "PL-PULG", "nombreComun": "Pulgón amarillo", "nombreCientifico": "Melanaphis sacchari", "cultivoAfectado": "sorgo", "esCuarentenaria": false, "imagenReferenciaUrl": "./img/referencia/pulgon.svg", "insumoRecomendado": "Sulfoxaflor (litros)", "dosisPorHectarea": 0.2 },
+  { "codigoPlaga": "PL-MBLA", "nombreComun": "Mosca blanca", "nombreCientifico": "Bemisia tabaci", "cultivoAfectado": "hortalizas", "esCuarentenaria": false, "imagenReferenciaUrl": "./img/referencia/mosca-blanca.svg", "insumoRecomendado": "Jabón potásico (litros)", "dosisPorHectarea": 4 },
+  { "codigoPlaga": "PL-COGO", "nombreComun": "Gusano cogollero", "nombreCientifico": "Spodoptera frugiperda", "cultivoAfectado": "sorgo", "esCuarentenaria": false, "imagenReferenciaUrl": "./img/referencia/gusano-cogollero.svg", "insumoRecomendado": "Bacillus thuringiensis (kg)", "dosisPorHectarea": 1 },
+  { "codigoPlaga": "PL-TRIP", "nombreComun": "Trips", "nombreCientifico": "Thrips tabaci", "cultivoAfectado": "vivero", "esCuarentenaria": false, "imagenReferenciaUrl": "./img/referencia/trips.svg", "insumoRecomendado": "Spinosad (litros)", "dosisPorHectarea": 0.3 }
+]

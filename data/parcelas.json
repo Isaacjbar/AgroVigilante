@@ -1,0 +1,7 @@
+[
+  { "idParcela": "PAR-001", "nombrePredio": "El Mirador", "productorTitular": "Rosa Elena Tapia", "tipoCultivo": "cana", "superficieHectareas": 12.5, "latitudCentro": 18.6531, "longitudCentro": -99.1832, "radioMaxMetros": 350 },
+  { "idParcela": "PAR-002", "nombrePredio": "La Esperanza", "productorTitular": "Cooperativa Zapata", "tipoCultivo": "cana", "superficieHectareas": 8, "latitudCentro": 18.6405, "longitudCentro": -99.1711, "radioMaxMetros": 280 },
+  { "idParcela": "PAR-003", "nombrePredio": "Hortalizas San Juan", "productorTitular": "Juan Carlos Mendoza", "tipoCultivo": "hortalizas", "superficieHectareas": 3.2, "latitudCentro": 18.6652, "longitudCentro": -99.2004, "radioMaxMetros": 150 },
+  { "idParcela": "PAR-004", "nombrePredio": "Sorgo Los Pinos", "productorTitular": "Agrícola Los Pinos", "tipoCultivo": "sorgo", "superficieHectareas": 20, "latitudCentro": 18.6298, "longitudCentro": -99.2150, "radioMaxMetros": 450 },
+  { "idParcela": "PAR-005", "nombrePredio": "Vivero Santa Cruz", "productorTitular": "Marta Beltrán", "tipoCultivo": "vivero", "superficieHectareas": 1.5, "latitudCentro": 18.6710, "longitudCentro": -99.1655, "radioMaxMetros": 100 }
+]

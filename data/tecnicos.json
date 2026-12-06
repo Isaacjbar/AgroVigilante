@@ -1,0 +1,5 @@
+[
+  { "idTecnico": "TEC-01", "nombreCompleto": "Ing. Laura Montes Rivas", "cedulaProfesional": "10234567", "zonaAsignada": "Zacatepec Norte" },
+  { "idTecnico": "TEC-02", "nombreCompleto": "Ing. Pablo Serrano Díaz", "cedulaProfesional": "10987654", "zonaAsignada": "Zacatepec Sur" },
+  { "idTecnico": "TEC-03", "nombreCompleto": "Ing. Diana Cruz Ortega", "cedulaProfesional": "11223344", "zonaAsignada": "Viveros y hortalizas" }
+]
